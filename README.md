@@ -12,7 +12,7 @@ Alice In Cradle(AIC)（摇篮里的爱丽丝）去除马赛克补丁
 ![Engine](https://img.shields.io/badge/Game_Engine-Unity-000000?style=flat-square&logo=unity&logoColor=white)
 ![IDE](https://img.shields.io/badge/IDE-Microsoft_Visual_Studio_2019-5C2D91?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEuNDAgMS40MCAyMS4yMCAyMS4yMCI%2BPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0ibTE3IDguNWwtNC43NSAzLjgyTDE3IDE2ek00LjcgMTguNEwyIDE2Ljd2LTlsMy0xbDQuMyAzLjMzTDE4IDJsNCAyLjVWMjBsLTUgMmwtNy42Ni03LjM0ek01IDE0bDEuODYtMS43Mkw1IDEwLjV6Ii8%2BPC9zdmc%2B)
 
-[快速开始](#快速开始) · [项目结构](#项目结构) · [功能](#功能) · [实现原理](#实现原理) · [命令行用法](#命令行用法) · [常见问题](#常见问题)   
+[快速开始](#快速开始) · [功能](#功能) · [项目结构](#项目结构) · [实现原理](#实现原理) · [命令行用法](#命令行用法) · [常见问题](#常见问题)   
 </div>
 
 > [!WARNING]
@@ -23,67 +23,73 @@ Alice In Cradle(AIC)（摇篮里的爱丽丝）去除马赛克补丁
 
 ## 快速开始
 
-> 只想要结果：下载 → 解压 → 双击 → 选游戏目录 → 点「安装去码补丁」。
-
 1. 到 [Releases](https://github.com/LhyCloud/AliceInCradle_nomosaic_patch/releases/latest) 下载 **`AIC_nomosaic_patch.exe.zip`**
-   （直接下 `.exe` 可能被浏览器或杀软拦截，压缩包更省事）
+   （直接下 `.exe` 可能被浏览器拦截，选择保留下载的文件，或者下载压缩包）
 2. 解压到任意位置（也可放进游戏目录，程序会自动识别）
 3. 双击运行 `AIC_nomosaic_patch.exe`
    - 放在游戏目录下启动 → 自动识别路径
-   - 放在其他位置 → 手动选择游戏目录
+   - 放在其他位置 → 手动选择游戏目录（选择游戏主程序AliceInCradle.exe）
 4. 点「安装去码补丁」，等 5–10 秒提示成功即可
 
+遇到报错？[常见问题及解决方案](#常见问题)
+
 安装前**请先关闭游戏**，否则会提示「游戏文件被占用」。
+
+## 功能
+适配所有旧版本和未来新版本。  
+下载工具，放到游戏主程序AliceInCradle.exe所在的目录运行。（放在游戏目录可自动识别，也可以放在任意位置手动选择游戏目录）  
+选择安装补丁，等待5-10s即可安装成功。 
+### 去除马赛克
+  
+<img width="486" height="413" alt="image" src="https://github.com/user-attachments/assets/2a32b8af-1b0f-4518-889b-d6ebb7af2015" />
+
+### 游戏调试设置
+点击游戏调试设置可快速修改debug设置。  
+
+<img width="387" height="315" alt="image" src="https://github.com/user-attachments/assets/9d351c1d-0834-4cea-9c8e-a49e289b211b" />
+
+### 移除虚拟机检测
+安装虚拟机补丁可绕过虚拟机检测，实现虚拟机游玩。（官方不建议在虚拟机游玩，此功能仅供开放爱好者研究使用，严禁用于违规用途）  
+
+ <img width="387" height="318" alt="image" src="https://github.com/user-attachments/assets/3696145e-fd93-4688-9d9e-cae25cab0ee4" />
+
+### 重算游戏文件哈希
+  
+重算各dll的哈希值并写回hash.txt。  
 
 ## 项目结构
 
 ```
 AIC_patch.sln
-├─ AIC_nomosaic_patch/        C++ 主程序（GUI 壳，v142 工具集）
-├─ AIC_nomosaic_patch_cmd/    C# 命令行核心（dnlib 4.5.0，真正改写 IL 的部分）
-├─ AIC_Launcher/              C# 自制启动器（用于替换带虚拟机检测的官方壳）
-└─ packages/dnlib.4.5.0/      依赖包（随仓库提供，离线可编译）
+├─ AIC_nomosaic_patch/        C++ 主程序
+├─ AIC_nomosaic_patch_cmd/    C# 命令行核心
+├─ AIC_Launcher/              C# 自制启动器
+└─ packages/dnlib.4.5.0/      dnlib 依赖包
 ```
 
-编译：VS2019 打开 `AIC_patch.sln`，配置选 **Release**（程序按相对路径引用 `bin\Release\` 下的产物）。
-
-## 功能
-适配所有旧版本和未来新版本  
- - 下载工具，放到游戏主程序AliceInCradle.exe所在的目录运行（放在游戏目录可自动识别，也可以放在任意位置手动选择游戏目录）  
- - 选择安装补丁，等待5-10s即可安装成功 
- 
-<img width="486" height="413" alt="image" src="https://github.com/user-attachments/assets/2a32b8af-1b0f-4518-889b-d6ebb7af2015" />
-
- - 点击游戏调试设置可快速修改debug设置  
-<img width="387" height="315" alt="image" src="https://github.com/user-attachments/assets/9d351c1d-0834-4cea-9c8e-a49e289b211b" />
-
- - 安装虚拟机补丁可绕过虚拟机检测，实现虚拟机游玩（官方不建议在虚拟机游玩，此功能仅供开放爱好者研究使用，严禁用于违规用途）
- <img width="387" height="318" alt="image" src="https://github.com/user-attachments/assets/3696145e-fd93-4688-9d9e-cae25cab0ee4" />
-
+自行编译：VS2019 打开 `AIC_patch.sln`，配置选 **Release、MT、x64**（编译产物在 `Release\` ）。
    
 ## 实现原理  
-1.自动补丁工具原理 
- - 根据路径定位Assembly-CSharp.dll 
- - 使用dnlib修改FnDrawMosaic返回值实现补丁
+1.自动补丁工具原理  
+根据路径定位Assembly-CSharp.dll 使用dnlib修改FnDrawMosaic返回值实现补丁
 
 2.版本检测  
- - 读取文件夹名称
- - 读取游戏文件globalgamemanagers
+读取文件夹名称或读取游戏文件globalgamemanagers
 
 3.调试设置  
- - 解析_debug.txt
- - 修改键值
+解析_debug.txt，修改键值
 
-4.虚拟机补丁
- - 替换旧启动器（加了虚拟机检测壳）为自制启动器
- - 修改unsafeAssem.dll里的硬件校验  
- 
+4.虚拟机补丁  
+替换旧启动器（加了虚拟机检测壳）为自制启动器，修改unsafeAssem.dll里的硬件校验  
+
+<!--
 ## 手动安装方法（不推荐） 
 下载对应版本补丁压缩包，解压后覆盖游戏里的 Assembly-CSharp.dll 文件（已停止支持，新版本请使用自动补丁工具！）
+-->
 
 ## 命令行用法
 
-GUI 只是壳，实际改写由同目录下的 `AIC_nomosaic_patch_cmd.exe` 完成（也可单独使用）：
+实际改写由 `AIC_nomosaic_patch_cmd.exe` 完成（可单独使用）：
 
 | 参数 | 必填 | 说明 |
 | --- | --- | --- |
@@ -106,6 +112,9 @@ AIC_nomosaic_patch_cmd.exe -vm install -dll "D:\Games\AIC\AliceInCradle_Data\Man
 
 ## 常见问题
 
+**Q：提示修改失败没有具体报错？**
+关闭工具后右键以管理员身份运行。
+
 **Q：提示「游戏文件被占用」？**
 游戏或残留进程还在跑。关闭游戏，并在任务管理器结束 `AliceInCradle.exe` 后重试。
 
@@ -117,11 +126,8 @@ AIC_nomosaic_patch_cmd.exe -vm install -dll "D:\Games\AIC\AliceInCradle_Data\Man
 
 **Q：安装成功但游戏里没变化？**
 1. 确认游戏是**完全退出**后重新启动的；
-2. 确认安装路径与启动的客户端是同一份游戏（多份安装很常见）；
+2. 确认安装路径与启动的客户端是同一份游戏；
 3. 少数版本把绘制入口改到了别的方法，请在 Issues 里附上游戏版本号。
-
-**Q：提示修改失败没有具体报错？**
-关闭工具后右键以管理员身份运行。
 
 ## 许可证与使用限制
 
