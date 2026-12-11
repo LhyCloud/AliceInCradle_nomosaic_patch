@@ -1,3 +1,9 @@
+<div align="right">
+ 
+ 简体中文 | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [English](README_en.md) 
+
+</div>
+
 <div align="center">
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/35f4f436-2f92-4e63-861a-59ca35a06d33" /> 
  
