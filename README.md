@@ -8,7 +8,7 @@
 <img width="100" alt="image" src="https://github.com/user-attachments/assets/35f4f436-2f92-4e63-861a-59ca35a06d33" /> 
  
 # AliceInCradle_nomosaic_patch
-Alice In Cradle(AIC)（摇篮里的爱丽丝）去除马赛克补丁 
+Alice In Cradle(AIC)（爱丽丝的摇篮）去除马赛克补丁 
  
 [![Release](https://img.shields.io/github/v/release/LhyCloud/AliceInCradle_nomosaic_patch?style=flat-square&label=release)](https://github.com/LhyCloud/AliceInCradle_nomosaic_patch/releases/latest) [![Downloads](https://img.shields.io/github/downloads/LhyCloud/AliceInCradle_nomosaic_patch/total?style=flat-square&logo=github)](https://github.com/LhyCloud/AliceInCradle_nomosaic_patch/releases) [![Stars](https://img.shields.io/github/stars/LhyCloud/AliceInCradle_nomosaic_patch?style=flat-square&logo=github&logoColor=white&label=stars&color=f5c518)](https://github.com/LhyCloud/AliceInCradle_nomosaic_patch/stargazers) [![Platform](https://img.shields.io/badge/platform-Windows_7%2B-0078D6?style=flat-square)](#)
 
