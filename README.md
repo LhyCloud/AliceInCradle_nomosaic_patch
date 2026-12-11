@@ -47,21 +47,23 @@ Alice In Cradle(AIC)（爱丽丝的摇篮）去除马赛克补丁
 选择安装补丁，等待5-10s即可安装成功。 
 ### 去除马赛克
   
-<img width="486" height="413" alt="image" src="https://github.com/user-attachments/assets/2a32b8af-1b0f-4518-889b-d6ebb7af2015" />
+<img width="486" alt="image" src="./screenshots/main.png" />
 
 ### 游戏调试设置
 点击游戏调试设置可快速修改debug设置。  
 
-<img width="387" height="315" alt="image" src="https://github.com/user-attachments/assets/9d351c1d-0834-4cea-9c8e-a49e289b211b" />
+<img width="386" height="315" alt="image" src="./screenshots/debug.png" />
 
 ### 移除虚拟机检测
 安装虚拟机补丁可绕过虚拟机检测，实现虚拟机游玩。（官方不建议在虚拟机游玩，此功能仅供开放爱好者研究使用，严禁用于违规用途）  
 
- <img width="387" height="318" alt="image" src="https://github.com/user-attachments/assets/3696145e-fd93-4688-9d9e-cae25cab0ee4" />
+ <img width="386" height="318" alt="image" src="./screenshots/vm.png" />
 
 ### 重算游戏文件哈希
   
 重算各dll的哈希值并写回hash.txt。  
+
+ <img width="386" height="318" alt="image" src="./screenshots/hash.png" />
 
 ## 项目结构
 
